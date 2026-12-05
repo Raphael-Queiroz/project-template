@@ -3,7 +3,7 @@
 > Start a new project with structure, CI, secret scanning and container builds already in place.
 
 > [!WARNING]
-> **Work in progress.** The web app, the API and the database run locally. The CI workflow and the deployment arrive in the next pull requests (see [Roadmap](#roadmap)).
+> **Work in progress.** The app runs locally and CI checks every pull request. Branch protection and the deployment come next (see [Roadmap](#roadmap)).
 
 ## The problem
 
@@ -20,8 +20,9 @@ This repository is a GitHub template. A project created from it starts with:
 - A FastAPI service with a `/health` route that queries Postgres
 - A Next.js page that shows whether the API and the database are up
 - A `docker-compose.yml` that starts the web app, the API and the database with one command
+- A CI workflow that runs lint, type check and tests on every pull request, and publishes both container images to ghcr.io on every merge to `main`
 
-Planned: CI on every pull request, and container images published to ghcr.io.
+Planned: deployment from CI to the server.
 
 ## Architecture
 
@@ -101,12 +102,14 @@ npm run lint
 npm run typecheck
 ```
 
+CI runs the same commands on every pull request (`.github/workflows/ci.yml`). On every merge to `main` it also builds the two images and publishes them as `ghcr.io/<owner>/<repository>-api` and `ghcr.io/<owner>/<repository>-web`, tagged `latest` and with the commit hash.
+
 ## Roadmap
 
 - [x] Baseline files: README, `.gitignore`, `.env.example`, gitleaks pre-commit hook, pull request template, `CLAUDE.md`
 - [x] API: FastAPI with `/health` querying Postgres, tests, Dockerfile, `docker-compose.yml`
 - [x] Web: Next.js page that shows the API status, lint, type check, Dockerfile
-- [ ] CI: lint, type check and tests on every pull request; image build and publish to ghcr.io on merge to `main`
+- [x] CI: lint, type check and tests on every pull request; image build and publish to ghcr.io on merge to `main`
 - [ ] Branch protection on `main`: pull request and green CI required
 - [ ] Deployment from CI to the server
 
