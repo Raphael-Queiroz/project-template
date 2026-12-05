@@ -3,7 +3,7 @@
 > Start a new project with structure, CI, secret scanning and container builds already in place.
 
 > [!WARNING]
-> **Work in progress.** The app runs locally and CI checks every pull request. Branch protection and the deployment come next (see [Roadmap](#roadmap)).
+> **Work in progress.** The app runs locally, CI checks every pull request and `main` is protected. The deployment comes next (see [Roadmap](#roadmap)).
 
 ## The problem
 
@@ -110,7 +110,7 @@ CI runs the same commands on every pull request (`.github/workflows/ci.yml`). On
 - [x] API: FastAPI with `/health` querying Postgres, tests, Dockerfile, `docker-compose.yml`
 - [x] Web: Next.js page that shows the API status, lint, type check, Dockerfile
 - [x] CI: lint, type check and tests on every pull request; image build and publish to ghcr.io on merge to `main`
-- [ ] Branch protection on `main`: pull request and green CI required
+- [x] Branch protection on `main`: pull request and green CI required
 - [ ] Deployment from CI to the server
 
 ## License
